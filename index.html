@@ -136,7 +136,7 @@ footer{padding:5px 18px;font-size:11px;color:var(--muted);border-top:1px solid v
 .ev-view .attl{margin-top:6px;padding-top:5px;border-top:1px dashed #cfd5e2;font-size:12px;color:#12a37f;font-weight:600}.ev-view .attl b{color:#1b2433;display:block}
 .ev-view .nev.frl .attl{border-color:rgba(255,255,255,.3);color:#9fe3c9}.ev-view .nev.frl .attl b{color:#fff}
 .ev.attc{cursor:pointer;outline:1px dashed var(--c1)}
-#edit,.ev-view .eb{display:none!important}body.canw #edit,body.own .ev-view .eb{display:inline-block!important}
+#edit,#clr,.ev-view .eb{display:none!important}body.canw #edit,body.canw #clr,body.own .ev-view .eb{display:inline-block!important}
 #akey{margin-left:auto;align-self:center;margin-bottom:4px;flex-shrink:0;background:transparent;border:1px solid #4a6290;color:#c7d3ea;border-radius:6px;padding:4px 10px;font:600 12px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}#akey:hover{color:#fff;border-color:#c7d3ea}
 #akm{position:fixed;inset:0;background:rgba(15,36,69,.45);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}#akm .b{background:#fff;border-radius:12px;padding:16px;width:min(420px,100%);display:flex;flex-direction:column;gap:10px;font-size:13.5px}#akm input{font:15px "Be Vietnam Pro",sans-serif;padding:8px 10px;border:1px solid #b9c3d6;border-radius:8px}
 .wrap .grid:has(>div[style]){display:block;min-width:0}
@@ -144,7 +144,7 @@ footer{padding:5px 18px;font-size:11px;color:var(--muted);border-top:1px solid v
 .tabs .abtn{background:transparent;border:1px solid #4a6290;color:#c7d3ea;border-radius:6px;padding:4px 10px;font:600 12px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
 .tabs .abtn:hover{color:#fff;border-color:#c7d3ea}
 /* Lịch làm việc của Lab: ai cũng sửa được; 2 tab lịch tuần cần mã */
-body #edit{display:inline-block!important}
+body #edit,body #clr{display:inline-block!important}
 #nwm{position:fixed;inset:0;background:rgba(15,36,69,.45);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
 #nwm .b{background:#fff;border-radius:12px;padding:16px;width:min(560px,100%);display:flex;flex-direction:column;gap:10px;font-size:13.5px}
 #nwm textarea{height:220px;font:12px monospace;width:100%;box-sizing:border-box}
@@ -161,6 +161,7 @@ body #edit{display:inline-block!important}
 <div class="bar">
   <span class="tag t1"><i></i>Tại Lab</span><span class="tag t2"><i></i>Remote / làm việc ngoài Lab</span><span class="tag t3"><i></i>Nghỉ phép</span>
   <span class="st" id="st">Đang tải…</span>
+  <button class="btn ghost" id="clr" hidden>🗑️ Xoá hết lịch Lab</button>
   <button class="btn ghost" id="edit" hidden>✏️ Sửa lịch</button>
 </div>
 <div class="wrap"><div class="grid" id="grid"></div></div>
@@ -248,6 +249,7 @@ function save(){
   timer=setTimeout(async()=>{try{const r=await window.SAFE.save(db,"week/current",{json:JSON.stringify(S),at:Date.now()});if(r=="reload"){editing=false;$("#edit").textContent="✏️ Sửa lịch";const g=await db.doc("week/current").get();S=null;load(g.data().json);st.textContent="Đã tải bản mới nhất";return}st.textContent="Đã lưu ✓"}
     catch(e){st.textContent="Không lưu được — thử lại"}},700);
 }
+$("#clr").onclick=()=>{if(!S||!confirm("Xoá hết lịch làm việc của cả Lab tuần này? (giữ tên người)"))return;S.sections.forEach(c=>c.people.forEach(p=>{p.s=p.s.map(()=>[])}));render();save()};
 $("#edit").onclick=()=>{editing=!editing;$("#edit").textContent=editing?"✓ Xong":"✏️ Sửa lịch";render()};
 
 function load(json){try{load0(json)}catch(e){showErr(e)}}
