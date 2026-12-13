@@ -389,7 +389,7 @@ document.querySelectorAll(".ev-view").forEach(async V=>{
 })();
 </script>
 <script>
-{const show=()=>{const v={"#lich-tuan":"nckh","#lich-tuan-day-du":"full"}[location.hash]||"tuan";
+{const show=()=>{const v={"#lich-nckh":"tuan","#lich-tuan-day-du":"full"}[location.hash]||"nckh";
 document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==v));
 document.querySelectorAll(".tabs a").forEach(x=>x.classList.toggle("on",x.dataset.v==v))};
 addEventListener("hashchange",show);show();}
