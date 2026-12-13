@@ -249,7 +249,7 @@ function save(){
   timer=setTimeout(async()=>{try{const r=await window.SAFE.save(db,"week/current",{json:JSON.stringify(S),at:Date.now()});if(r=="reload"){editing=false;$("#edit").textContent="✏️ Sửa lịch";const g=await db.doc("week/current").get();S=null;load(g.data().json);st.textContent="Đã tải bản mới nhất";return}st.textContent="Đã lưu ✓"}
     catch(e){st.textContent="Không lưu được — thử lại"}},700);
 }
-$("#clr").onclick=()=>{if(!S||!confirm("Xoá hết lịch làm việc của cả Lab tuần này? (giữ tên người)"))return;S.sections.forEach(c=>c.people.forEach(p=>{p.s=p.s.map(()=>[])}));render();save()};
+let clrT=null;$("#clr").onclick=()=>{const b=$("#clr");if(!S)return;if(!clrT){b.textContent="⚠️ Bấm lần nữa để xoá";clrT=setTimeout(()=>{clrT=null;b.textContent="🗑️ Xoá hết lịch Lab"},4000);return}clearTimeout(clrT);clrT=null;b.textContent="🗑️ Xoá hết lịch Lab";S.sections.forEach(c=>c.people.forEach(p=>{p.s=p.s.map(()=>[])}));render();save()};
 $("#edit").onclick=()=>{editing=!editing;$("#edit").textContent=editing?"✓ Xong":"✏️ Sửa lịch";render()};
 
 function load(json){try{load0(json)}catch(e){showErr(e)}}
